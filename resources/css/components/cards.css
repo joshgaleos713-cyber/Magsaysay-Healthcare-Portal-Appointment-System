@@ -1,0 +1,9 @@
+@layer components {
+    .card-ui {
+        @apply rounded-xl border border-slate-200 bg-white p-6 shadow-sm;
+    }
+
+    .card-center {
+        @apply rounded-xl border border-slate-200 bg-white p-6 shadow-sm text-center;
+    }
+}

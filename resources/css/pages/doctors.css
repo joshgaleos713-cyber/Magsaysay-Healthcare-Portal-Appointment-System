@@ -1,0 +1,5 @@
+@layer components {
+    .doctor-avatar {
+        @apply mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-sky-100 text-xl font-bold text-sky-700;
+    }
+}

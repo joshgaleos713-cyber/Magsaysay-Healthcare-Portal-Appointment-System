@@ -1,0 +1,13 @@
+@layer components {
+    .btn-primary {
+        @apply inline-flex items-center justify-center rounded-lg bg-sky-600 px-5 py-3 text-sm font-semibold text-white hover:bg-sky-700;
+    }
+
+    .btn-outline {
+        @apply inline-flex items-center justify-center rounded-lg border border-sky-600 px-5 py-3 text-sm font-semibold text-sky-600 hover:bg-sky-50;
+    }
+
+    .btn-white {
+        @apply inline-flex items-center justify-center rounded-lg bg-white px-6 py-3 font-semibold text-sky-600 hover:bg-slate-100;
+    }
+}

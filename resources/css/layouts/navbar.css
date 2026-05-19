@@ -1,0 +1,9 @@
+@layer components {
+    .navbar-link {
+        @apply text-sm font-medium text-slate-700 hover:text-sky-600;
+    }
+
+    .mobile-menu-btn {
+        @apply rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100;
+    }
+}

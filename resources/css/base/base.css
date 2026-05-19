@@ -1,0 +1,25 @@
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        font-family: 'Inter', sans-serif;
+        background-color: #f8fafc;
+        color: #1e293b;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+        font-weight: 700;
+        color: #0f172a;
+    }
+
+    a,
+    button,
+    input,
+    textarea,
+    select {
+        transition: all 0.2s ease-in-out;
+    }
+}

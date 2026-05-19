@@ -1,0 +1,374 @@
+@import "tailwindcss";
+
+html {
+    scroll-behavior: smooth;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    max-width: 100%;
+}
+
+body {
+    overflow-x: clip;
+}
+
+@supports not (overflow: clip) {
+    body {
+        overflow-x: hidden;
+    }
+}
+
+img,
+svg,
+video,
+canvas {
+    max-width: 100%;
+}
+
+input,
+select,
+textarea,
+button {
+    max-width: 100%;
+}
+
+table {
+    width: 100%;
+}
+
+th,
+td {
+    overflow-wrap: anywhere;
+}
+
+.responsive-prose {
+    overflow-wrap: anywhere;
+}
+
+.responsive-scroll {
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+}
+
+.mobile-bottom-nav {
+    bottom: 0;
+    padding-bottom: calc(0.5rem + env(safe-area-inset-bottom, 0px));
+}
+
+@media (max-width: 640px) {
+    .space-y-8 > :not([hidden]) ~ :not([hidden]) {
+        margin-top: 1.25rem !important;
+    }
+
+    .space-y-6 > :not([hidden]) ~ :not([hidden]) {
+        margin-top: 1rem !important;
+    }
+
+    .gap-8 {
+        gap: 1.25rem !important;
+    }
+
+    .gap-6 {
+        gap: 1rem !important;
+    }
+
+    .rounded-3xl {
+        border-radius: 1rem !important;
+    }
+
+    .rounded-\[2rem\] {
+        border-radius: 1rem !important;
+    }
+
+    .p-12,
+    .p-10,
+    .p-8,
+    .p-6 {
+        padding: 1rem !important;
+    }
+
+    .px-10,
+    .px-8,
+    .px-6 {
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
+    }
+
+    .py-24,
+    .py-20,
+    .py-16,
+    .py-14,
+    .py-12,
+    .py-10 {
+        padding-top: 2rem !important;
+        padding-bottom: 2rem !important;
+    }
+
+    .mt-10,
+    .mt-8,
+    .mt-6 {
+        margin-top: 1rem !important;
+    }
+
+    .mb-14,
+    .mb-10,
+    .mb-8 {
+        margin-bottom: 1rem !important;
+    }
+
+    .text-6xl,
+    .text-5xl,
+    .text-4xl {
+        font-size: 1.875rem !important;
+        line-height: 2.25rem !important;
+    }
+
+    .text-3xl {
+        font-size: 1.5rem !important;
+        line-height: 2rem !important;
+    }
+
+    .leading-7,
+    .leading-relaxed {
+        line-height: 1.5rem !important;
+    }
+
+    .min-h-screen {
+        min-height: auto !important;
+    }
+
+    .shadow-2xl,
+    .shadow-xl {
+        box-shadow: 0 10px 20px -12px rgb(15 23 42 / 0.28) !important;
+    }
+
+    .mobile-stack {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .mobile-stack > * {
+        width: 100%;
+    }
+
+    .mobile-card {
+        border-radius: 1.25rem;
+        padding: 1rem;
+    }
+}
+
+.reveal {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+    transition:
+        opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--reveal-delay, 0s);
+    will-change: opacity, transform, filter;
+}
+
+.reveal.delay-1 {
+    --reveal-delay: 0.12s;
+}
+
+.reveal.delay-2 {
+    --reveal-delay: 0.24s;
+}
+
+.reveal.delay-3 {
+    --reveal-delay: 0.36s;
+}
+
+.reveal.delay-4 {
+    --reveal-delay: 0.48s;
+}
+
+body.reveal-ready .reveal {
+    opacity: 0;
+    transform: translate3d(0, 48px, 0) scale(0.98);
+    filter: blur(8px);
+}
+
+body.reveal-ready .reveal.reveal-left {
+    transform: translate3d(-48px, 24px, 0) scale(0.98);
+}
+
+body.reveal-ready .reveal.reveal-right {
+    transform: translate3d(48px, 24px, 0) scale(0.98);
+}
+
+body.reveal-ready .reveal.reveal-zoom {
+    transform: translate3d(0, 24px, 0) scale(0.94);
+}
+
+body.reveal-ready .reveal.show {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .reveal,
+    body.reveal-ready .reveal,
+    body.reveal-ready .reveal.reveal-left,
+    body.reveal-ready .reveal.reveal-right,
+    body.reveal-ready .reveal.reveal-zoom {
+        opacity: 1;
+        transform: none;
+        filter: none;
+        transition: none;
+    }
+}
+
+@keyframes floatSlow {
+    0%, 100% { transform: translateY(0px) translateX(0px); }
+    50% { transform: translateY(-14px) translateX(8px); }
+}
+
+@keyframes floatMedium {
+    0%, 100% { transform: translateY(0px) translateX(0px); }
+    50% { transform: translateY(-10px) translateX(-10px); }
+}
+
+@keyframes floatFast {
+    0%, 100% { transform: translateY(0px) translateX(0px); }
+    50% { transform: translateY(-8px) translateX(6px); }
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(28px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-float-slow {
+    animation: floatSlow 8s ease-in-out infinite;
+}
+
+.animate-float-medium {
+    animation: floatMedium 6.5s ease-in-out infinite;
+}
+
+.animate-float-fast {
+    animation: floatFast 5.5s ease-in-out infinite;
+}
+
+.animate-fade-up {
+    animation: fadeUp 0.8s ease-out both;
+}
+
+@media (min-width: 1024px) {
+    .portal-sidebar {
+        width: 5rem;
+        transition: width 0.2s ease;
+    }
+
+    .portal-main {
+        margin-left: 5rem;
+        transition: margin-left 0.2s ease;
+    }
+
+    .portal-sidebar.is-expanded {
+        width: 16rem;
+    }
+
+    .portal-sidebar.is-expanded ~ .portal-main {
+        margin-left: 16rem;
+    }
+
+    .portal-sidebar-link {
+        min-width: 3rem;
+        overflow: hidden;
+    }
+
+    .portal-sidebar.is-expanded .portal-sidebar-link {
+        width: 100% !important;
+        justify-content: flex-start !important;
+        gap: 0.75rem;
+        padding-left: 0.75rem;
+        padding-right: 0.75rem;
+    }
+
+    .portal-sidebar-label {
+        max-width: 0;
+        opacity: 0;
+        overflow: hidden;
+        white-space: nowrap;
+        transition: max-width 0.2s ease, opacity 0.15s ease;
+    }
+
+    .portal-sidebar.is-expanded .portal-sidebar-label {
+        max-width: 11rem;
+        opacity: 1;
+    }
+
+    .portal-sidebar-toggle-expanded {
+        display: none;
+    }
+
+    .portal-sidebar.is-expanded .portal-sidebar-toggle-collapsed {
+        display: none;
+    }
+
+    .portal-sidebar.is-expanded .portal-sidebar-toggle-expanded {
+        display: block;
+    }
+
+    .portal-sidebar-account {
+        width: 3rem;
+    }
+
+    .portal-sidebar.is-expanded .portal-sidebar-account {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .portal-sidebar.is-expanded .portal-sidebar-account > :not([hidden]) ~ :not([hidden]) {
+        margin-top: 0;
+    }
+
+    .portal-sidebar-account-link {
+        min-width: 3rem;
+        overflow: hidden;
+    }
+
+    .portal-sidebar.is-expanded .portal-sidebar-account-link {
+        flex: 1;
+        width: auto !important;
+        justify-content: flex-start !important;
+        gap: 0.75rem;
+        padding-left: 0.5rem;
+        padding-right: 0.5rem;
+    }
+}
+
+/* Hide scrollbars for portal sidebars while keeping scrolling functionality */
+.portal-sidebar {
+    scrollbar-width: none; /* Firefox */
+}
+
+.portal-sidebar::-webkit-scrollbar {
+    display: none; /* WebKit browsers (Chrome, Safari, Edge) */
+}
+
+
